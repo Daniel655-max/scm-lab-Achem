@@ -1,27 +1,23 @@
-def average_score(data):
-    if len(data) == 0:  # Fix for empty list
-        return 0
-    total = 0
-    for _, score in data:
-        total += score
-    return total / len(data)
+import statistics
 
-def add_student(students, name, score):
-    students.append((name, score))  # Fix: removed quotes
+class StudentManager:
+    def __init__(self):
+        self.students = []
 
-students = []
-print("Current students:", students)
-print("Average score:", average_score(students))
-def add_student(students, name, score):
-    if not isinstance(name, str) or not isinstance(score, (int, float)):
-        print("Invalid input")
-        return
-    students.append((name, score))
-    import statistics
-print(f"Median score: {statistics.median([s for _, s in students])}")
-def average_score(data):
-    """Calculate average score. Returns 0 if list is empty."""
-    if len(data) == 0:
-        return 0
-    total = sum(score for _, score in data)
-    return total / len(data)
+    def add_student(self, name: str, score: float):
+        self.students.append({"name": name, "score": score})
+        return {"message": "Student added"}
+    def get_all_students(self):
+        return self.students
+
+    def get_average(self):
+        if not self.students:
+            return 0
+        scores = [s["score"] for s in self.students]
+        return sum(scores) / len(scores)
+
+    def get_median(self):
+        if not self.students:
+            return 0
+        scores = [s["score"] for s in self.students]
+        return statistics.median(scores)  # <-- this needs the import above
